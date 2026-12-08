@@ -482,18 +482,18 @@
         }
 
         .feature-list li {
-            padding: 0.85rem 0;
+            position: relative;
+            padding: 0.85rem 0 0.85rem 1.75rem;
             font-size: 0.95rem;
-            display: flex;
-            align-items: flex-start;
-            gap: 0.75rem;
         }
 
         .feature-list li::before {
             content: "✓";
+            position: absolute;
+            left: 0;
+            top: 0.8rem;
             color: var(--np);
             font-weight: 700;
-            flex-shrink: 0;
             font-size: 1.05rem;
         }
 
