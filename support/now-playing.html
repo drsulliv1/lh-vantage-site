@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Now Playing Support — LH Vantage</title>
+    <meta name="description" content="Frequently asked questions and support for Now Playing, the LH Vantage app that turns an iPad into an always-on music display.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fafafa;
+            --text: #1a1a1a;
+            --muted: #666;
+            --accent: #e63946;
+            --accent2: #457b9d;
+            --brand: #8e3fb0;
+            --brand-deep: #6a2a87;
+            --card-bg: #ffffff;
+            --border: #e5e5e5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(250, 250, 250, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            padding: 0 2rem;
+        }
+
+        nav .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        nav .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        nav .logo svg { width: 32px; height: 32px; }
+
+        nav .logo span {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        nav .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav .nav-links a {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav .nav-links a:hover { color: var(--text); }
+
+        .nav-dropdown { position: relative; display: flex; align-items: center; }
+
+        .nav-dropdown-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            font-family: inherit;
+            padding: 0;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-dropdown-btn:hover { color: var(--text); }
+        .nav-dropdown-btn .caret { font-size: 0.65rem; transition: transform 0.2s; display: inline-block; }
+        .nav-dropdown.open .nav-dropdown-btn .caret { transform: rotate(180deg); }
+
+        .nav-dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            list-style: none;
+            min-width: 190px;
+            padding: 0.4rem 0;
+            z-index: 200;
+        }
+
+        .nav-dropdown.open .nav-dropdown-menu { display: block; }
+
+        .nav-dropdown-menu li a {
+            display: block;
+            padding: 0.6rem 1rem;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: color 0.15s, background 0.15s;
+        }
+
+        .nav-dropdown-menu li a:hover { color: var(--text); background: var(--bg); }
+
+        .content {
+            padding: 8rem 2rem 4rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--brand);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.05rem;
+            color: var(--muted);
+            margin-bottom: 2rem;
+        }
+
+        .jump {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .jump a {
+            padding: 0.35rem 0.8rem;
+            background: #f6effa;
+            border: 1px solid #e6d3ef;
+            border-radius: 14px;
+            color: var(--brand-deep);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .jump a:hover { background: #efe2f6; }
+
+        .faq-category {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--brand-deep);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            scroll-margin-top: 90px;
+        }
+
+        .faq-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem 1.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .faq-item h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            color: var(--text);
+        }
+
+        .faq-item p,
+        .faq-item ul,
+        .faq-item ol {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .faq-item p:last-child,
+        .faq-item ul:last-child,
+        .faq-item ol:last-child { margin-bottom: 0; }
+
+        .faq-item ul, .faq-item ol { padding-left: 1.5rem; }
+        .faq-item li { margin-bottom: 0.35rem; }
+
+        .faq-item a { color: var(--brand); text-decoration: none; }
+        .faq-item a:hover { text-decoration: underline; }
+
+        .contact-card {
+            background: linear-gradient(135deg, #fbf6fd, #f6effa);
+            border: 1px solid #e6d3ef;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .contact-card h2 { font-size: 1.3rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .contact-card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+        .contact-card a { color: var(--brand); text-decoration: none; font-weight: 600; }
+        .contact-card a:hover { text-decoration: underline; }
+
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+
+        footer a { color: var(--muted); text-decoration: none; }
+        footer a:hover { color: var(--text); }
+
+        @media (max-width: 768px) {
+            .content { padding: 6rem 1.5rem 3rem; }
+            .faq-item { padding: 1.25rem; }
+            .contact-card { padding: 1.5rem; }
+            nav .nav-links { gap: 1rem; }
+            nav .nav-links a, .nav-dropdown-btn { font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-inner">
+            <a href="/" class="logo">
+                <svg viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="25" r="18" fill="#FFD700" opacity="0.25"/>
+                    <circle cx="50" cy="25" r="12" fill="#FFD700" opacity="0.15"/>
+                    <polygon points="50,15 30,42 70,42" fill="currentColor"/>
+                    <rect x="33" y="42" width="34" height="18" fill="currentColor"/>
+                    <rect x="42" y="47" width="16" height="9" fill="white"/>
+                    <polygon points="25,110 35,60 65,60 75,110" fill="currentColor"/>
+                </svg>
+                <span>LH VANTAGE</span>
+            </a>
+            <ul class="nav-links">
+                <li class="nav-dropdown">
+                    <button class="nav-dropdown-btn">Apps <span class="caret">▾</span></button>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="/apps/setlist-builder.html">Setlist Builder</a></li>
+                        <li><a href="/apps/simmer-down.html">Simmer Down</a></li>
+                        <li><a href="/apps/whats-going-on.html">What's Going On</a></li>
+                        <li><a href="/apps/now-playing.html">Now Playing</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <button class="nav-dropdown-btn">Support <span class="caret">▾</span></button>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="/support.html">Setlist Builder</a></li>
+                        <li><a href="/support/simmer-down.html">Simmer Down</a></li>
+                        <li><a href="/support/now-playing.html">Now Playing</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <button class="nav-dropdown-btn">Privacy <span class="caret">▾</span></button>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="/privacy.html">Setlist Builder</a></li>
+                        <li><a href="/privacy/simmerdown.html">Simmer Down</a></li>
+                        <li><a href="/privacy/now-playing.html">Now Playing</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="content">
+        <p class="section-label">Help</p>
+        <h1 class="section-title">Now Playing Support &amp; FAQ</h1>
+        <p class="section-subtitle">Common questions about Now Playing. Don't see yours? Email us — we read every message.</p>
+
+        <div class="jump">
+            <a href="#getting-started">Getting started</a>
+            <a href="#always-on">Always-on setup</a>
+            <a href="#recognition">Recognition</a>
+            <a href="#display">Display &amp; night mode</a>
+            <a href="#lyrics">Lyrics</a>
+            <a href="#microphone">Microphone &amp; privacy</a>
+            <a href="#devices">Devices</a>
+            <a href="#troubleshooting">Troubleshooting</a>
+        </div>
+
+        <p class="faq-category" id="getting-started">Getting Started</p>
+
+        <div class="faq-item">
+            <h3>What does Now Playing do?</h3>
+            <p>Now Playing turns an iPad (or iPhone) into an always-on music display. It listens to the room, recognizes the song that's playing with Shazam, and shows the album art, the artist, the album and year, a progress bar, and — in Lyrics mode — the words as they're sung. When the music stops, it shows a clock until the next song.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>What do I need?</h3>
+            <ul>
+                <li>An <strong>iPad</strong> or <strong>iPhone</strong> running iPadOS / iOS 17 or later. Older iPads work well — it was built on a 2018 iPad.</li>
+                <li>A <strong>Wi-Fi connection</strong>. Recognition, artwork, and lyrics are looked up online.</li>
+                <li>A <strong>charger</strong>, if you want to leave it on all day.</li>
+            </ul>
+            <p>You don't need an account, and song recognition, artwork, and lyrics work without an Apple Music subscription.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>What will it ask for the first time I open it?</h3>
+            <ul>
+                <li><strong>Microphone</strong> — required. This is how it hears the music. See <a href="#microphone">Microphone &amp; privacy</a> for exactly what happens with the audio.</li>
+                <li><strong>Apple Music</strong> — optional. It's only used to look up photos of the artist in the Apple Music catalog. The app doesn't read your library, playlists, or listening history. If you say no, everything else still works; you just won't see artist photos.</li>
+            </ul>
+        </div>
+
+        <div class="faq-item">
+            <h3>Where should I put the iPad?</h3>
+            <p>Somewhere it can clearly hear the speaker — a shelf or counter in the same room, within several feet, works best. It doesn't need to be right next to the speaker, but the farther away it is and the more talking there is, the longer recognition can take.</p>
+        </div>
+
+        <p class="faq-category" id="always-on">Always-On Setup</p>
+
+        <div class="faq-item">
+            <h3>Will the screen stay on?</h3>
+            <p>Yes. While Now Playing is open and on screen, it stops the iPad from auto-locking. If you switch to another app or the Home Screen, your normal Auto-Lock setting applies again.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>How do I lock the iPad to Now Playing so nobody swipes it away?</h3>
+            <p>Use Apple's <strong>Guided Access</strong>:</p>
+            <ol>
+                <li>Open <strong>Settings → Accessibility → Guided Access</strong> and turn it on. Set a passcode when asked.</li>
+                <li>Open Now Playing.</li>
+                <li>Triple-click the Home button (or the top/side button on iPads without one) and tap <strong>Start</strong>.</li>
+            </ol>
+            <p>To end it, triple-click again and enter your passcode.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Is it OK to leave an iPad plugged in all the time?</h3>
+            <p>Many people do, but older batteries kept at 100% for months can wear faster, and in rare cases swell. Two easy precautions: put the charger on a smart plug or outlet timer that turns it off for a few hours a day, and check occasionally that the iPad still sits flat. If the screen starts lifting at an edge, unplug it and have the battery checked.</p>
+        </div>
+
+        <p class="faq-category" id="recognition">Recognition</p>
+
+        <div class="faq-item">
+            <h3>How quickly does a new song show up?</h3>
+            <p>Usually within a few seconds of the song starting — often 3–6 seconds in a quiet room. While the same song keeps playing, the app quietly re-checks and keeps the progress bar in sync.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Why didn't it recognize a song?</h3>
+            <p>Shazam is very good, but these can slow it down or stop it:</p>
+            <ul>
+                <li><strong>Volume and distance</strong> — very quiet music, or a speaker far away in another room.</li>
+                <li><strong>Talking and noise</strong> — conversation, a TV, or a dishwasher right next to the iPad.</li>
+                <li><strong>Live, remixed, or DJ-blended tracks</strong> — these may not match the studio recording Shazam knows.</li>
+                <li><strong>Rare recordings</strong> — some independent, local, or very old releases aren't in Shazam's catalog.</li>
+                <li><strong>Long quiet intros</strong> — it may need to hear a bit more of the song first.</li>
+            </ul>
+        </div>
+
+        <div class="faq-item">
+            <h3>It shows the wrong song or the wrong album. Why?</h3>
+            <p>Occasionally Shazam matches a different release of the same song — a remaster, a compilation, or a live version — so the cover or year can differ from the copy you're playing. A wrong song entirely is rare and usually happens when two songs are mixed together or there's a lot of noise. It typically corrects itself as the song continues.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Why does it go back to the clock?</h3>
+            <p>If it hasn't heard a song it recognizes for a little over a minute, Now Playing assumes the music has stopped and shows the clock. As soon as it hears a song again, it switches back.</p>
+        </div>
+
+        <p class="faq-category" id="display">Display &amp; Night Mode</p>
+
+        <div class="faq-item">
+            <h3>How do I change the display style?</h3>
+            <p>Swipe left or right anywhere on the screen, or tap one of the dots at the bottom. There are four styles: <strong>Classic</strong>, <strong>Album Art</strong>, <strong>Big Type</strong>, and <strong>Lyrics</strong>. Your choice is remembered next time.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>What's the "Earlier" list?</h3>
+            <p>The last 20 songs Now Playing heard, newest first. Swipe sideways on the list to scroll back. It appears in Classic style and on the clock screen (on iPhone, only in landscape — there's no room in portrait).</p>
+            <p>The list is kept only while the app is open. Closing the app clears it; nothing is saved.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>How does night mode work?</h3>
+            <p>Night mode follows your device's <strong>Light/Dark</strong> setting. When the iPad switches to Dark Mode, Now Playing dims the screen content and turns the backlight down low. When it switches back to Light Mode, your normal brightness returns.</p>
+            <p>To have this happen automatically every evening: <strong>Settings → Display &amp; Brightness → Appearance → Automatic</strong>, then tap <strong>Options</strong> and choose <em>Sunset to Sunrise</em> or a custom schedule.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Where do the album covers and artist photos come from?</h3>
+            <p>Album covers and album details come from Apple's iTunes catalog. Artist photos come from the Apple Music catalog. In Classic and Album Art styles the artist photo drifts slowly behind the cover; it stays still at night and in the darker Big Type and Lyrics styles.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>What does the ⓘ button do?</h3>
+            <p>It opens the About screen, which shows the version number, credits, the services Now Playing uses, and links back to this page and the privacy policy.</p>
+        </div>
+
+        <p class="faq-category" id="lyrics">Lyrics</p>
+
+        <div class="faq-item">
+            <h3>Where do the lyrics come from?</h3>
+            <p>Lyrics come from <a href="https://lrclib.net" target="_blank" rel="noopener">LRCLIB</a>, a free, community-built lyrics library. Lyrics remain the property of their respective owners.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>What does "Lyrics aren't time-synced for this song" mean?</h3>
+            <p>For some songs, the lyrics library only has the words without the timing for each line. Now Playing looks hard for a timed version first; if there isn't one, it shows the words and scrolls them at a pace based on the song's length. It's a best guess, so it may run a little ahead or behind.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>It says "No lyrics found." Can I fix that?</h3>
+            <p>Not every song is in the library yet — especially newer, rarer, or instrumental tracks. LRCLIB is community-built, so if you'd like to help, you can contribute lyrics on their site. Songs with no vocals show "Instrumental."</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>The lyrics are a little early or late.</h3>
+            <p>Timing is based on when Shazam thinks the song started, so it can be off by a second or two — more if the version playing has a longer intro than the one the lyrics were timed to. It usually tightens up as the app re-checks the song.</p>
+        </div>
+
+        <p class="faq-category" id="microphone">Microphone &amp; Privacy</p>
+
+        <div class="faq-item">
+            <h3>Is Now Playing recording my conversations?</h3>
+            <p><strong>No.</strong> Here's what actually happens:</p>
+            <ul>
+                <li>Apple's ShazamKit turns a few seconds of sound into an <strong>audio fingerprint</strong> on your device — a compact pattern of the music's peaks, not a recording.</li>
+                <li>Only that fingerprint is sent to Apple's Shazam service to find a match. <strong>No audio leaves your device</strong>, and a fingerprint can't be turned back into speech or sound.</li>
+                <li>Now Playing never records, saves, transcribes, or uploads audio.</li>
+            </ul>
+        </div>
+
+        <div class="faq-item">
+            <h3>Why is there an orange dot at the top of the screen?</h3>
+            <p>That's iPadOS / iOS telling you an app is using the microphone. It's a system safeguard every app gets, and it's working as intended — Now Playing listens continuously so it can catch song changes.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>How do I turn the microphone off?</h3>
+            <p>Tap the <strong>pause</strong> button next to the status light at the bottom of the screen. The microphone turns completely off (the orange dot goes away) and the status shows <em>Paused</em>. Tap <strong>play</strong> to start listening again.</p>
+            <p>Now Playing also stops listening whenever it isn't on screen — for example if you switch apps — and picks back up when you return.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>What information leaves my device?</h3>
+            <ul>
+                <li>The <strong>audio fingerprint</strong>, to Apple's Shazam service, to identify the song.</li>
+                <li>The recognized <strong>song title and artist</strong>, to Apple (iTunes and Apple Music catalogs) for artwork and album details, and to LRCLIB for lyrics.</li>
+            </ul>
+            <p>Like any website you visit, those services can see your IP address. No account, name, email, or device identifier is sent. Full details are in the <a href="/privacy/now-playing.html">privacy policy</a>.</p>
+        </div>
+
+        <p class="faq-category" id="devices">Devices</p>
+
+        <div class="faq-item">
+            <h3>Which devices does it work on?</h3>
+            <ul>
+                <li><strong>iPad</strong> running iPadOS 17 or later, in portrait or landscape.</li>
+                <li><strong>iPhone</strong> running iOS 17 or later, in portrait or landscape.</li>
+            </ul>
+            <p>The iPad is the main event. On iPhone, the layouts are scaled down to fit, and the "Earlier" list shows only in landscape.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Will it wear out my iPhone's screen?</h3>
+            <p>Most recent iPhones use OLED screens, which can develop faint "ghost" images if the exact same picture stays in one place for a very long time. To help, Now Playing on iPhone shifts the text and controls by a few pixels every couple of minutes — too small to notice. Night mode's dimming helps too. For all-day, every-day use, an iPad (which uses an LCD screen) is the better choice.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Will it run well on an older iPad?</h3>
+            <p>Yes — it was built and tested on a 2018 iPad. It prepares the blurred background once per song rather than continuously, pauses its slow background animation when no one can see it, and keeps a modest amount of artwork in memory.</p>
+        </div>
+
+        <p class="faq-category" id="troubleshooting">Troubleshooting</p>
+
+        <div class="faq-item">
+            <h3>The status says "Microphone off"</h3>
+            <p>Microphone access was turned off for Now Playing. Go to <strong>Settings → Privacy &amp; Security → Microphone</strong> and turn on <strong>Now Playing</strong>, then reopen the app.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>The status says "Can't reach Shazam, retrying"</h3>
+            <p>Now Playing couldn't reach Apple's Shazam service for a while. It keeps retrying on its own. Check that the device is online (open a web page in Safari), and if Wi-Fi is fine, give it a minute — brief hiccups clear up by themselves.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>I don't see artist photos</h3>
+            <p>Artist photos need Apple Music access. Go to <strong>Settings → Privacy &amp; Security → Media &amp; Apple Music</strong> and turn on <strong>Now Playing</strong>. Some artists simply don't have a photo in the catalog, and for songs credited to several artists, the photo may be of the first artist listed.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>The screen went to sleep</h3>
+            <ul>
+                <li>Make sure Now Playing is the app on screen — Auto-Lock applies again on the Home Screen and in other apps.</li>
+                <li>Use <a href="#always-on">Guided Access</a> so the iPad can't leave the app.</li>
+                <li>If the iPad was closed in a magnetic cover, opening and closing the cover locks and wakes it.</li>
+            </ul>
+        </div>
+
+        <div class="faq-item">
+            <h3>It stopped recognizing songs</h3>
+            <ul>
+                <li>Check the status at the bottom: if it says <em>Paused</em>, tap play.</li>
+                <li>Make sure the device is online.</li>
+                <li>Close Now Playing completely (swipe it away in the app switcher) and open it again.</li>
+                <li>Still stuck? Email us what the status says and what you've tried.</li>
+            </ul>
+        </div>
+
+        <div class="contact-card">
+            <h2>Still need help?</h2>
+            <p>If your question isn't answered above, send us an email and we'll get back to you.</p>
+            <a href="mailto:support@lhvantage.com?subject=Now%20Playing%20support">support@lhvantage.com</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 LH Vantage. All rights reserved.</p>
+        <p style="margin-top: 0.5rem;">
+            <a href="/">Home</a> ·
+            <a href="/apps/now-playing.html">Now Playing</a> ·
+            <a href="/privacy/now-playing.html">Privacy</a> ·
+            <a href="mailto:support@lhvantage.com">support@lhvantage.com</a>
+        </p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.nav-dropdown-btn').forEach(function(btn) {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                var parent = this.closest('.nav-dropdown');
+                document.querySelectorAll('.nav-dropdown').forEach(function(d) {
+                    if (d !== parent) d.classList.remove('open');
+                });
+                parent.classList.toggle('open');
+            });
+        });
+        document.addEventListener('click', function() {
+            document.querySelectorAll('.nav-dropdown').forEach(function(d) {
+                d.classList.remove('open');
+            });
+        });
+    </script>
+
+</body>
+</html>

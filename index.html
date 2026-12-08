@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LH Vantage — Hobby Coding & App Creation</title>
-    <meta name="description" content="LH Vantage builds thoughtful mobile apps for music lovers, families, and home cooks — Setlist Builder, Simmer Down, and What's Going On.">
+    <meta name="description" content="LH Vantage builds thoughtful mobile apps for music lovers, families, and home cooks — Setlist Builder, Simmer Down, What's Going On, and Now Playing.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -213,7 +213,7 @@
 
         .apps-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 1.5rem;
         }
 
@@ -290,6 +290,9 @@
         .app-summary.wgo .app-platform,
         .app-summary.wgo .app-cta { color: #5a8265; }
 
+        .app-summary.np .app-platform,
+        .app-summary.np .app-cta { color: #8e3fb0; }
+
         /* Trademark notice */
         .trademark-notice {
             font-size: 0.75rem;
@@ -355,6 +358,7 @@
                         <li><a href="/apps/setlist-builder.html">Setlist Builder</a></li>
                         <li><a href="/apps/simmer-down.html">Simmer Down</a></li>
                         <li><a href="/apps/whats-going-on.html">What's Going On</a></li>
+                        <li><a href="/apps/now-playing.html">Now Playing</a></li>
                     </ul>
                 </li>
                 <li class="nav-dropdown">
@@ -362,6 +366,7 @@
                     <ul class="nav-dropdown-menu">
                         <li><a href="/support.html">Setlist Builder</a></li>
                         <li><a href="/support/simmer-down.html">Simmer Down</a></li>
+                        <li><a href="/support/now-playing.html">Now Playing</a></li>
                     </ul>
                 </li>
                 <li class="nav-dropdown">
@@ -369,6 +374,7 @@
                     <ul class="nav-dropdown-menu">
                         <li><a href="/privacy.html">Setlist Builder</a></li>
                         <li><a href="/privacy/simmerdown.html">Simmer Down</a></li>
+                        <li><a href="/privacy/now-playing.html">Now Playing</a></li>
                     </ul>
                 </li>
             </ul>
@@ -430,11 +436,23 @@
                 </p>
                 <span class="app-cta">Learn more</span>
             </a>
+
+            <a href="/apps/now-playing.html" class="app-summary np">
+                <img src="/images/now-playing-icon.png" alt="Now Playing icon" class="app-icon">
+                <h3>Now Playing</h3>
+                <p class="app-platform">iPadOS · iOS · Coming Soon</p>
+                <p class="app-blurb">
+                    Turn a spare iPad into an always-on display for whatever's playing in the room —
+                    it listens, recognizes the song, and shows the album art, details, and lyrics in time with the music.
+                </p>
+                <span class="app-cta">Learn more</span>
+            </a>
         </div>
 
         <p class="trademark-notice">
             YouTube and the YouTube Music logo are trademarks of Google LLC. Apple Music is a trademark of Apple Inc.
-            Setlist Builder is an independent app and is not affiliated with, endorsed by, or sponsored by Google, Apple, or setlist.fm.
+            Shazam is a trademark of Apple Inc. Lyrics in Now Playing are provided by LRCLIB.
+            Our apps are independent and are not affiliated with, endorsed by, or sponsored by Google, Apple, setlist.fm, or LRCLIB.
         </p>
     </section>
 
