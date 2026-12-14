@@ -224,6 +224,12 @@
         .cta-note a:hover { text-decoration: underline; }
 
         /* ---------- iPad mockups (drawn in HTML; the song is made up) ---------- */
+        .hero-shot {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.18);
+        }
         .showcase {
             max-width: 1100px;
             margin: 0 auto;
@@ -672,41 +678,10 @@
         </div>
     </header>
 
-    <!-- Hero mockup: Classic style -->
+    <!-- Hero image: the real app on iPad (Classic) and iPhone (Lyrics) -->
     <div class="showcase">
-        <div class="ipad" role="img" aria-label="Now Playing on an iPad in Classic style, showing album art, song title, artist, and a progress bar">
-            <div class="screen classic">
-                <div class="backdrop"></div>
-                <div class="shade"></div>
-                <div class="layer">
-                    <div class="art"></div>
-                    <div class="details">
-                        <div class="t-title">Golden Hour Drive</div>
-                        <div class="t-artist">The Low Tides</div>
-                        <div class="t-album">Coastal Radio · 2025</div>
-                        <div class="progress">
-                            <div class="bar"><span></span></div>
-                            <div class="times"><span>1:24</span><span>-2:17</span></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="mock-footer">
-                    <div class="earlier">
-                        <div class="label">EARLIER</div>
-                        <div class="chips">
-                            <div class="chip"><i style="background: linear-gradient(135deg, #3a6ea5, #9fd3c7);"></i><div><b>Paper Lanterns</b><small>Juniper Row</small></div></div>
-                            <div class="chip"><i style="background: linear-gradient(135deg, #2b2b2b, #c9a227);"></i><div><b>Slow Burn Avenue</b><small>Marlo &amp; the Keys</small></div></div>
-                        </div>
-                    </div>
-                    <div class="status">
-                        <span><span class="led"></span>Listening</span>
-                        <span class="btn">❚❚</span>
-                        <span class="btn">i</span>
-                    </div>
-                </div>
-                <div class="dots"><u class="on"></u><u></u><u></u><u></u></div>
-            </div>
-        </div>
+        <img src="/images/now-playing-hero.jpg" class="hero-shot" width="2400" height="1240"
+             alt="Now Playing on an iPad showing album art, song title and progress, and on an iPhone showing synced lyrics">
     </div>
 
     <!-- Highlights -->
