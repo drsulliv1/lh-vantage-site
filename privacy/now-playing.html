@@ -282,7 +282,7 @@
             <ul>
                 <li>Now Playing <strong>never records, stores, or uploads audio</strong>. Song recognition uses an audio fingerprint made on your device.</li>
                 <li>There are <strong>no accounts</strong>, no analytics, no ads, and no tracking.</li>
-                <li>LH Vantage <strong>doesn't collect or receive any of your data</strong>. The only things the app saves are your settings (such as display style, Visualizer look, and Quiet Hours) and the typical quiet level of your room, on your device.</li>
+                <li>LH Vantage <strong>doesn't collect or receive any of your data</strong>. What the app saves stays on your device: your settings (such as display style, Visualizer look, and Quiet Hours), the typical quiet level of your room, and a temporary cache of song details, lyrics, and artwork it has looked up.</li>
             </ul>
         </div>
 
@@ -341,8 +341,8 @@
                 <li><strong>Time and battery</strong> — whether to show them in the corner of the screen. Saved in standard app preferences on your device.</li>
                 <li><strong>Quiet Hours</strong> — whether Quiet Hours are on and the start and end times. Saved in standard app preferences on your device.</li>
                 <li><strong>Visualizer</strong> — the look and colors you chose, and one number for how quiet your room normally is, so the picture settles when the music stops. Saved in standard app preferences on your device.</li>
-                <li><strong>Recently played list</strong> — the titles, artists, and artwork of the last 20 songs, kept in memory only while the app is open. It's cleared when the app closes and is never saved or sent anywhere.</li>
-                <li><strong>Image cache</strong> — downloaded artwork is kept in memory temporarily so the screen can redraw quickly. It isn't saved to storage.</li>
+                <li><strong>Recently played list</strong> — the titles, artists, and artwork of the last 20 songs, shown in the app's "Earlier" row. The list itself is kept in memory only while the app is open and is cleared when the app closes.</li>
+                <li><strong>Temporary download cache</strong> — when the app looks up a song, iOS may keep a copy of the request and the reply in the app's private storage. This can include song titles, artists, lyrics, artwork, and the time of each lookup, and it can remain after the app closes. It never includes audio, and LH Vantage can't see it. iOS may clear it when space is low, and deleting the app removes it.</li>
             </ul>
 
             <h3>What We DON'T Do</h3>
@@ -369,7 +369,7 @@
             <h3>Data Retention and Deletion</h3>
             <p>
                 Because LH Vantage doesn't collect or store any of your data, there's nothing for us to retain or delete.
-                Deleting the app removes its saved preferences from your device. Information processed by Apple or LRCLIB
+                Deleting the app removes its saved preferences and temporary cache from your device. Information processed by Apple or LRCLIB
                 is governed by their own policies.
             </p>
 
@@ -377,7 +377,7 @@
             <ul>
                 <li>All network requests use HTTPS (encrypted in transit).</li>
                 <li>Recognition happens through Apple's ShazamKit framework built into iPadOS and iOS.</li>
-                <li>The app stores no credentials, tokens, or personal data of its own.</li>
+                <li>The app stores no passwords, credentials, or tokens.</li>
             </ul>
 
             <h3>Children's Privacy</h3>
