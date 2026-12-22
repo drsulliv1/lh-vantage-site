@@ -282,12 +282,12 @@
             <ul>
                 <li>Now Playing <strong>never records, stores, or uploads audio</strong>. Song recognition uses an audio fingerprint made on your device.</li>
                 <li>There are <strong>no accounts</strong>, no analytics, no ads, and no tracking.</li>
-                <li>LH Vantage <strong>doesn't collect or receive any of your data</strong>. The only things the app saves are your display style and Quiet Hours settings, on your device.</li>
+                <li>LH Vantage <strong>doesn't collect or receive any of your data</strong>. The only things the app saves are your settings (such as display style, Visualizer look, and Quiet Hours) and the typical quiet level of your room, on your device.</li>
             </ul>
         </div>
 
         <div class="privacy-section">
-            <p class="privacy-updated">Last updated: December 9, 2026</p>
+            <p class="privacy-updated">Last updated: December 21, 2026</p>
 
             <h3>Overview</h3>
             <p>
@@ -301,10 +301,11 @@
             </p>
 
             <h3>The Microphone</h3>
-            <p>Now Playing uses your device's microphone to recognize music, using Apple's ShazamKit:</p>
+            <p>Now Playing uses your device's microphone to recognize music, using Apple's ShazamKit, and to animate the Visualizer:</p>
             <ul>
                 <li>ShazamKit turns a few seconds of sound into an <strong>audio signature</strong> (a "fingerprint") <strong>on your device</strong>. A signature is a compact description of the music's acoustic pattern, not a recording, and it can't be turned back into the original sound or speech.</li>
                 <li>Only that signature is sent to Apple's Shazam service to find a matching song. <strong>Raw audio never leaves your device.</strong></li>
+                <li>While the <strong>Visualizer</strong> is on screen, the app also measures the loudness and pitch of the sound to move the picture. This happens <strong>entirely on your device</strong>, using less than a second of sound held briefly in memory, which is never saved or sent anywhere.</li>
                 <li>Now Playing does not record, save, transcribe, or upload audio, and it doesn't analyze speech.</li>
                 <li>Your device shows its orange microphone indicator whenever the microphone is in use.</li>
                 <li>Tapping <strong>pause</strong> in the app turns the microphone off completely until you tap play. The app also stops listening whenever it's not on screen.</li>
@@ -336,8 +337,9 @@
 
             <h3>Data Stored on Your Device</h3>
             <ul>
-                <li><strong>Display style</strong> — which of the four styles you picked, so it opens the same way next time. Saved in standard app preferences on your device.</li>
+                <li><strong>Display style</strong> — which of the five styles you picked, so it opens the same way next time. Saved in standard app preferences on your device.</li>
                 <li><strong>Quiet Hours</strong> — whether Quiet Hours are on and the start and end times. Saved in standard app preferences on your device.</li>
+                <li><strong>Visualizer</strong> — the look and colors you chose, and one number for how quiet your room normally is, so the picture settles when the music stops. Saved in standard app preferences on your device.</li>
                 <li><strong>Recently played list</strong> — the titles, artists, and artwork of the last 20 songs, kept in memory only while the app is open. It's cleared when the app closes and is never saved or sent anywhere.</li>
                 <li><strong>Image cache</strong> — downloaded artwork is kept in memory temporarily so the screen can redraw quickly. It isn't saved to storage.</li>
             </ul>

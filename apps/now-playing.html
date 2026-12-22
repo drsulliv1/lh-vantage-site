@@ -7,7 +7,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <meta name="description" content="Now Playing turns a spare iPad into an always-on music display. It listens to the room, recognizes the song in seconds, and shows the album art, artist, and time-synced lyrics.">
+    <meta name="description" content="Now Playing turns a spare iPad into an always-on music display. It listens to the room, recognizes the song in seconds, and shows the album art, artist, time-synced lyrics, and beat-driven visualizers. Free on the App Store.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -215,6 +215,9 @@
             font-weight: 600;
         }
 
+        a.badge-store { text-decoration: none; transition: background 0.2s; }
+        a.badge-store:hover { background: var(--np-deep); }
+
         .cta-note {
             font-size: 0.88rem;
             color: var(--muted);
@@ -392,6 +395,26 @@
         .clock .date { font-size: 2.6cqw; opacity: 0.6; margin-top: 1.2cqw; }
         .clock .listening { font-size: 2.2cqw; opacity: 0.55; margin-top: 4cqw; }
         .clock .backdrop { opacity: 0.35; }
+
+        /* visualizer gallery (real screenshots) */
+        .viz-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .viz-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+            background: #000;
+            border-radius: 14px;
+            box-shadow: 0 14px 36px rgba(30, 10, 50, 0.2);
+        }
+
+        .viz-card figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.9rem; }
+        .viz-card figcaption strong { display: block; font-size: 1.05rem; font-weight: 600; color: var(--text); }
+        .viz-note { font-size: 0.95rem; color: var(--muted); max-width: 680px; margin-top: 2rem; }
 
         /* Content blocks (shared look with the other app pages) */
         section.block {
@@ -602,6 +625,7 @@
             section.block { padding: 3rem 1.5rem; }
             .highlights, .how-steps, .styles-grid, .requirements { grid-template-columns: 1fr; gap: 1rem; }
             .styles-grid { gap: 2rem; }
+            .viz-grid { grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; }
             .feature-list { padding: 1.5rem; }
             .feature-list ul { grid-template-columns: 1fr; column-gap: 0; }
             .resource-grid { grid-template-columns: 1fr; gap: 1rem; }
@@ -672,8 +696,8 @@
                 <span class="platform-pill">Free</span>
             </div>
             <div class="cta-row">
-                <span class="badge-soon">Coming soon to the App Store</span>
-                <span class="cta-note">In beta now. Want to try it? <a href="mailto:support@lhvantage.com?subject=Now%20Playing%20beta">Ask for an invite</a></span>
+                <a class="badge-soon badge-store" href="https://apps.apple.com/app/id6844372276">Download on the App Store</a>
+                <span class="cta-note">Free for iPad and iPhone. No ads, no account.</span>
             </div>
         </div>
     </header>
@@ -730,7 +754,7 @@
     <!-- Display styles -->
     <section class="block">
         <p class="section-label">Display Styles</p>
-        <h2 class="section-title">Four ways to show it.</h2>
+        <h2 class="section-title">Five ways to show it.</h2>
         <p class="section-subtitle">
             Swipe left or right — or tap the dots at the bottom — to switch. Your choice is remembered.
             When the music stops, a clean clock takes over until the next song.
@@ -746,7 +770,7 @@
                             <div class="art"></div>
                             <div class="caption">Golden Hour Drive · The Low Tides</div>
                         </div>
-                        <div class="dots"><u></u><u class="on"></u><u></u><u></u></div>
+                        <div class="dots"><u></u><u class="on"></u><u></u><u></u><u></u></div>
                     </div>
                 </div>
                 <h4>Album Art</h4>
@@ -764,7 +788,7 @@
                             <div class="t-album">Coastal Radio · 2025</div>
                             <div class="progress"><div class="bar"><span></span></div></div>
                         </div>
-                        <div class="dots"><u></u><u></u><u class="on"></u><u></u></div>
+                        <div class="dots"><u></u><u></u><u class="on"></u><u></u><u></u></div>
                     </div>
                 </div>
                 <h4>Big Type</h4>
@@ -789,7 +813,7 @@
                                 <div class="next">Nowhere else to go</div>
                             </div>
                         </div>
-                        <div class="dots"><u></u><u></u><u></u><u class="on"></u></div>
+                        <div class="dots"><u></u><u></u><u></u><u class="on"></u><u></u></div>
                     </div>
                 </div>
                 <h4>Lyrics</h4>
@@ -812,6 +836,49 @@
                 <p>A quiet clock and date, with the last few songs a tap away.</p>
             </div>
         </div>
+    </section>
+
+    <!-- Visualizer: real screenshots -->
+    <section class="block" id="visualizer">
+        <p class="section-label">New: Visualizer</p>
+        <h2 class="section-title">Now it moves with the music.</h2>
+        <p class="section-subtitle">
+            Swipe past Lyrics to the Visualizer and the whole screen comes alive, driven by the sound
+            in the room. The song title shows for a few seconds, then shrinks out of the way. Pick from six looks in Settings.
+        </p>
+
+        <div class="viz-grid">
+            <figure class="viz-card">
+                <img src="/images/now-playing-viz-bars.jpg" width="800" height="800" loading="lazy" alt="Spectrum Bars: a row of glowing bars fading from blue to pink">
+                <figcaption><strong>Spectrum Bars</strong>Bass on the left, treble on the right, with peaks that hang for a moment.</figcaption>
+            </figure>
+            <figure class="viz-card">
+                <img src="/images/now-playing-viz-kaleidoscope.jpg" width="800" height="800" loading="lazy" alt="Kaleidoscope: mirrored green and blue arcs around a bright center">
+                <figcaption><strong>Kaleidoscope</strong>Mirrored rings that turn and burst outward with the beat.</figcaption>
+            </figure>
+            <figure class="viz-card">
+                <img src="/images/now-playing-viz-line.jpg" width="800" height="800" loading="lazy" alt="Glow Line: a red neon curve mirrored top to bottom">
+                <figcaption><strong>Glow Line</strong>The spectrum as one smooth neon line and its reflection.</figcaption>
+            </figure>
+            <figure class="viz-card">
+                <img src="/images/now-playing-viz-scope.jpg" width="800" height="800" loading="lazy" alt="Oscilloscope: a green sound wave on a black screen">
+                <figcaption><strong>Oscilloscope</strong>The raw sound wave, drawn like a vintage green-screen scope.</figcaption>
+            </figure>
+            <figure class="viz-card">
+                <img src="/images/now-playing-viz-xy.jpg" width="800" height="800" loading="lazy" alt="XY Scope: thin orange loops crossing each other">
+                <figcaption><strong>XY Scope</strong>The sound looping back on itself in shifting orbits.</figcaption>
+            </figure>
+            <figure class="viz-card">
+                <img src="/images/now-playing-viz-plasma.jpg" width="800" height="800" loading="lazy" alt="Liquid Plasma: full-screen swirls of pink, blue and green">
+                <figcaption><strong>Liquid Plasma</strong>Full-screen swirls of color that swell on every bass hit.</figcaption>
+            </figure>
+        </div>
+
+        <p class="viz-note">
+            Every look comes in two color sets: <strong>Album Colors</strong>, picked from the cover of the song that's
+            playing, or <strong>Classic</strong>, with green-yellow-red bars like an old hi-fi.
+            When the music stops, the display settles down with it.
+        </p>
     </section>
 
     <!-- How it works -->
@@ -848,7 +915,8 @@
                 <li><strong>Shazam recognition:</strong> Continuous listening with Apple's ShazamKit. A new song swaps in fast; the same song just keeps its progress bar in sync.</li>
                 <li><strong>Album details:</strong> Album name, release year, and song length fill in automatically.</li>
                 <li><strong>Artist photos:</strong> A photo of the artist drifts slowly behind the cover in Classic and Album Art styles.</li>
-                <li><strong>Four display styles:</strong> Classic, Album Art, Big Type, and Lyrics. Swipe or tap the dots to switch.</li>
+                <li><strong>Five display styles:</strong> Classic, Album Art, Big Type, Lyrics, and Visualizer. Swipe or tap the dots to switch.</li>
+                <li><strong>Six visualizer looks:</strong> Spectrum Bars, Kaleidoscope, Glow Line, Oscilloscope, XY Scope, and Liquid Plasma, in album or classic colors.</li>
                 <li><strong>Time-synced lyrics:</strong> Line-by-line lyrics when they're available, with a gentle best-guess scroll when they aren't.</li>
                 <li><strong>"Earlier" list:</strong> The last 20 songs, newest first, in a row you can scroll sideways.</li>
                 <li><strong>Clock between songs:</strong> After about 45 seconds of quiet, a clean clock and date take over.</li>
